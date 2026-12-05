@@ -1,0 +1,14 @@
+{
+ "info":{"name":"Hostel Management System API","_postman_id":"6d9e3c71-cc2a-4d31-9c41-1a5d6f4a0001","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "variable":[{"key":"baseUrl","value":"http://localhost:8080"},{"key":"studentId","value":"1"}],
+ "item":[
+  {"name":"Add Student","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"studentName\": \"Rahul Kumar\",\n  \"roomNumber\": \"A-101\",\n  \"admissionDate\": \"2026-06-10\",\n  \"totalFees\": 50000,\n  \"feesPaid\": 30000\n}"},"url":"{{baseUrl}}/api/v1/hostel-students"}},
+  {"name":"Get All Students","request":{"method":"GET","url":"{{baseUrl}}/api/v1/hostel-students"}},
+  {"name":"Get Student By ID","request":{"method":"GET","url":"{{baseUrl}}/api/v1/hostel-students/{{studentId}}"}},
+  {"name":"Update Student","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"studentName\": \"Rahul Kumar\",\n  \"roomNumber\": \"A-102\",\n  \"admissionDate\": \"2026-06-10\",\n  \"totalFees\": 50000,\n  \"feesPaid\": 50000\n}"},"url":"{{baseUrl}}/api/v1/hostel-students/{{studentId}}"}},
+  {"name":"Delete Student","request":{"method":"DELETE","url":"{{baseUrl}}/api/v1/hostel-students/{{studentId}}"}},
+  {"name":"Report - Pending Fees","request":{"method":"GET","url":"{{baseUrl}}/api/v1/hostel-students/reports/pending-fees"}},
+  {"name":"Report - Room","request":{"method":"GET","url":"{{baseUrl}}/api/v1/hostel-students/reports/room?roomNo=A-101"}},
+  {"name":"Report - Admissions","request":{"method":"GET","url":"{{baseUrl}}/api/v1/hostel-students/reports/admissions?start=2026-01-01&end=2026-12-31"}}
+ ]
+}

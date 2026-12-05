@@ -1,4 +1,3 @@
-
 const API = "/api/v1/hostel-students";
 
 let students = [];
@@ -12,8 +11,6 @@ const studentName = $("studentName");
 const newStudentDiv = $("newStudentDiv");
 
 const roomNumber = $("roomNumber");
-const newRoomNumber = $("newRoomNumber");
-const newRoomDiv = $("newRoomDiv");
 
 const admissionDate = $("admissionDate");
 const totalFees = $("totalFees");
@@ -21,41 +18,122 @@ const feesPaid = $("feesPaid");
 const pendingFees = $("pendingFees");
 
 
-// Escape text before displaying database values in HTML
+// ==========================================
+// STUDENT NAME VALIDATION
+// Allow only uppercase and lowercase letters
+// ==========================================
+
+studentName.addEventListener("keydown", function(event) {
+
+    const allowedKeys = [
+        "Backspace",
+        "Delete",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Tab",
+        "Home",
+        "End"
+    ];
+
+    if (
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        allowedKeys.includes(event.key)
+    ) {
+        return;
+    }
+
+    if (
+        event.key.length === 1 &&
+        !/^[A-Za-z ]$/.test(event.key)
+    ) {
+        event.preventDefault();
+    }
+});
+
+
+// Remove invalid characters immediately,
+// including pasted characters.
+
+studentName.addEventListener("input", function() {
+
+    const cursorPosition = this.selectionStart;
+
+    this.value = this.value
+        .replace(/[^A-Za-z ]/g, "")
+        .replace(/\s{2,}/g, " ");
+
+    const newPosition = Math.min(
+        cursorPosition,
+        this.value.length
+    );
+
+    this.setSelectionRange(newPosition, newPosition);
+});
+
+
+// ==========================================
+// ESCAPE HTML
+// ==========================================
+
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, character => ({
+
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#39;"
+
     })[character]);
 }
 
 
-// Show success or error message
+// ==========================================
+// SUCCESS AND ERROR MESSAGE
+// ==========================================
+
 function showMessage(message, type = "success") {
+
     $("message").innerHTML = `
         <div class="alert alert-${type} alert-dismissible fade show">
+
             ${escapeHTML(message)}
-            <button type="button" class="btn-close"
-                    data-bs-dismiss="alert"></button>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
         </div>
     `;
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 
-// API request function
+// ==========================================
+// API REQUEST FUNCTION
+// ==========================================
+
 async function apiRequest(url, options = {}) {
 
     const response = await fetch(url, {
+
         ...options,
+
         headers: {
             "Content-Type": "application/json",
             ...(options.headers || {})
         }
+
     });
 
     if (response.status === 204) {
@@ -63,9 +141,11 @@ async function apiRequest(url, options = {}) {
     }
 
     const text = await response.text();
+
     let data = null;
 
     if (text) {
+
         try {
             data = JSON.parse(text);
         } catch {
@@ -74,6 +154,7 @@ async function apiRequest(url, options = {}) {
     }
 
     if (!response.ok) {
+
         let message = "Something went wrong.";
 
         if (data && typeof data === "object") {
@@ -89,207 +170,292 @@ async function apiRequest(url, options = {}) {
 }
 
 
-// Load students from MySQL through the backend
+// ==========================================
+// LOAD STUDENTS
+// ==========================================
+
 async function loadStudents() {
 
     try {
+
         students = await apiRequest(API);
 
         renderStudents(students);
+
         updateDashboard();
+
         populateStudentDropdown();
+
         populateRoomDropdown();
 
     } catch (error) {
+
         showMessage(error.message, "danger");
     }
 }
 
 
-// Student dropdown
+// ==========================================
+// STUDENT DROPDOWN
+// ==========================================
+
 function populateStudentDropdown() {
 
     const selectedValue = existingStudent.value;
 
     existingStudent.innerHTML = `
+
         <option value="">Select Student</option>
+
         ${students.map(student => `
+
             <option value="${student.studentId}">
                 ${escapeHTML(student.studentName)}
             </option>
+
         `).join("")}
-        <option value="__new__">+ Add New Student</option>
+
+        <option value="__new__">
+            + Add New Student
+        </option>
+
     `;
 
-    if (selectedValue &&
+    if (
+        selectedValue &&
         existingStudent.querySelector(
             `option[value="${selectedValue}"]`
-        )) {
+        )
+    ) {
         existingStudent.value = selectedValue;
     }
 }
 
 
-// Room dropdown
+// ==========================================
+// ROOM NUMBER DROPDOWN
+// No manual room number entry
+// ==========================================
+
 function populateRoomDropdown() {
 
-    const rooms = [...new Set(
-        students.map(student => student.roomNumber)
-    )];
+    // Add your actual hostel room numbers here.
+    const defaultRooms = [
+
+        "A101",
+        "A102",
+        "A103",
+        "A104",
+
+        "B101",
+        "B102",
+        "B103",
+        "B104"
+
+    ];
+
+    // Include existing database room numbers too.
+    const existingRooms = students.map(
+        student => student.roomNumber
+    );
+
+    const rooms = [
+        ...new Set([...defaultRooms, ...existingRooms])
+    ].filter(Boolean).sort();
 
     const selectedRoom = roomNumber.value;
+
     const reportSelectedRoom = $("reportRoom").value;
 
+
+    // Student form dropdown
+
     roomNumber.innerHTML = `
-        <option value="">Select Room</option>
+
+        <option value="">Select Room Number</option>
+
         ${rooms.map(room => `
+
             <option value="${escapeHTML(room)}">
                 ${escapeHTML(room)}
             </option>
+
         `).join("")}
-        <option value="__new__">+ Add New Room</option>
+
     `;
+
+
+    // Report dropdown
 
     $("reportRoom").innerHTML = `
+
         <option value="">Select Room</option>
+
         ${rooms.map(room => `
+
             <option value="${escapeHTML(room)}">
                 ${escapeHTML(room)}
             </option>
+
         `).join("")}
+
     `;
 
-    if (selectedRoom &&
-        roomNumber.querySelector(`option[value="${selectedRoom}"]`)) {
+
+    if (rooms.includes(selectedRoom)) {
         roomNumber.value = selectedRoom;
     }
 
-    if (reportSelectedRoom &&
-        $("reportRoom").querySelector(
-            `option[value="${reportSelectedRoom}"]`
-        )) {
+    if (rooms.includes(reportSelectedRoom)) {
         $("reportRoom").value = reportSelectedRoom;
     }
 }
 
 
-// Select existing student or add new student
-existingStudent.addEventListener("change", async function () {
+// ==========================================
+// SELECT EXISTING OR ADD NEW STUDENT
+// ==========================================
+
+existingStudent.addEventListener("change", async function() {
 
     const selected = this.value;
 
     if (selected === "__new__") {
 
         studentId.value = "";
+
         newStudentDiv.classList.remove("d-none");
+
         studentName.required = true;
 
         studentName.value = "";
+
         admissionDate.value = "";
+
         totalFees.value = "";
+
         feesPaid.value = "";
+
         pendingFees.value = "";
 
         roomNumber.value = "";
-        newRoomDiv.classList.add("d-none");
-        newRoomNumber.value = "";
 
         $("saveButton").textContent = "Save Student";
+
         return;
     }
 
     newStudentDiv.classList.add("d-none");
+
     studentName.required = false;
+
     studentName.value = "";
 
     if (!selected) {
+
         clearForm();
+
         return;
     }
 
     try {
-        const student = await apiRequest(`${API}/${selected}`);
+
+        const student = await apiRequest(
+            `${API}/${selected}`
+        );
+
         fillForm(student);
+
     } catch (error) {
+
         showMessage(error.message, "danger");
     }
 });
 
 
-// Add new room
-roomNumber.addEventListener("change", function () {
+// ==========================================
+// AUTOMATIC PENDING FEE CALCULATION
+// ==========================================
 
-    if (this.value === "__new__") {
-        newRoomDiv.classList.remove("d-none");
-        newRoomNumber.required = true;
-        newRoomNumber.value = "";
-    } else {
-        newRoomDiv.classList.add("d-none");
-        newRoomNumber.required = false;
-        newRoomNumber.value = "";
-    }
-});
-
-
-// Automatic pending fee calculation
 function calculatePendingFees() {
 
     const total = Number(totalFees.value);
+
     const paid = Number(feesPaid.value);
 
-    if (totalFees.value === "" || feesPaid.value === "") {
+    if (
+        totalFees.value === "" ||
+        feesPaid.value === ""
+    ) {
+
         pendingFees.value = "";
+
         return;
     }
 
     pendingFees.value = (total - paid).toFixed(2);
 }
 
-totalFees.addEventListener("input", calculatePendingFees);
-feesPaid.addEventListener("input", calculatePendingFees);
+totalFees.addEventListener(
+    "input",
+    calculatePendingFees
+);
+
+feesPaid.addEventListener(
+    "input",
+    calculatePendingFees
+);
 
 
-// Fill form for editing
+// ==========================================
+// FILL FORM FOR EDITING
+// ==========================================
+
 function fillForm(student) {
 
     studentId.value = student.studentId;
 
     existingStudent.value = String(student.studentId);
+
     newStudentDiv.classList.add("d-none");
+
     studentName.required = false;
 
     roomNumber.value = student.roomNumber;
 
-    newRoomDiv.classList.add("d-none");
-    newRoomNumber.value = "";
-
     admissionDate.value = student.admissionDate;
+
     totalFees.value = student.totalFees;
+
     feesPaid.value = student.feesPaid;
+
     pendingFees.value = student.pendingFees;
 
     $("saveButton").textContent = "Update Student";
 
     $("studentForm").scrollIntoView({
+
         behavior: "smooth"
+
     });
 }
 
 
-// Clear form
+// ==========================================
+// CLEAR FORM
+// ==========================================
+
 function clearForm() {
 
     form.reset();
 
     studentId.value = "";
+
     studentName.value = "";
-    newRoomNumber.value = "";
 
     newStudentDiv.classList.add("d-none");
-    newRoomDiv.classList.add("d-none");
 
     studentName.required = false;
-    newRoomNumber.required = false;
 
     pendingFees.value = "";
 
@@ -298,320 +464,600 @@ function clearForm() {
 
 
 // Clear button
-$("clearButton").addEventListener("click", clearForm);
+
+$("clearButton").addEventListener(
+    "click",
+    clearForm
+);
 
 
-// Save or update student
-form.addEventListener("submit", async function (event) {
+// ==========================================
+// SAVE OR UPDATE STUDENT
+// ==========================================
+
+form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
     let name = "";
+
     let room = "";
 
+
     if (existingStudent.value === "__new__") {
+
         name = studentName.value.trim();
+
     } else if (studentId.value) {
+
         name = students.find(
             s => s.studentId === Number(studentId.value)
         )?.studentName || "";
     }
 
+
+    // Student name required
+
     if (!name) {
-        showMessage("Please select a student or enter a new student name.", "danger");
+
+        showMessage(
+            "Please select a student or enter a new student name.",
+            "danger"
+        );
+
         return;
     }
 
-    if (roomNumber.value === "__new__") {
-        room = newRoomNumber.value.trim();
-    } else {
-        room = roomNumber.value;
+
+    // Student name validation
+
+    if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(name)) {
+
+        showMessage(
+            "Student name must contain only alphabets and spaces.",
+            "danger"
+        );
+
+        return;
     }
+
+
+    // Room number must be selected
+
+    room = roomNumber.value;
 
     if (!room) {
-        showMessage("Please select or enter a room number.", "danger");
+
+        showMessage(
+            "Please select a room number from the dropdown.",
+            "danger"
+        );
+
         return;
     }
+
 
     const total = Number(totalFees.value);
+
     const paid = Number(feesPaid.value);
 
+
     if (total < 0 || paid < 0) {
-        showMessage("Fees cannot be negative.", "danger");
+
+        showMessage(
+            "Fees cannot be negative.",
+            "danger"
+        );
+
         return;
     }
+
 
     if (paid > total) {
-        showMessage("Fees Paid cannot be greater than Total Fees.", "danger");
+
+        showMessage(
+            "Fees Paid cannot be greater than Total Fees.",
+            "danger"
+        );
+
         return;
     }
 
+
+    // Student data
+
     const data = {
+
         studentName: name,
+
         roomNumber: room,
+
         admissionDate: admissionDate.value,
+
         totalFees: total,
+
         feesPaid: paid,
+
         pendingFees: total - paid
+
     };
+
 
     try {
 
         const id = studentId.value;
 
+
+        // Update student
+
         if (id) {
+
             await apiRequest(`${API}/${id}`, {
+
                 method: "PUT",
+
                 body: JSON.stringify(data)
+
             });
 
-            showMessage("Student updated successfully.");
+            showMessage(
+                "Student updated successfully."
+            );
 
-        } else {
-            await apiRequest(API, {
-                method: "POST",
-                body: JSON.stringify(data)
-            });
-
-            showMessage("Student added successfully.");
         }
 
+        // Add student
+
+        else {
+
+            await apiRequest(API, {
+
+                method: "POST",
+
+                body: JSON.stringify(data)
+
+            });
+
+            showMessage(
+                "Student added successfully."
+            );
+        }
+
+
         clearForm();
+
         await loadStudents();
 
+
     } catch (error) {
-        showMessage(error.message, "danger");
+
+        showMessage(
+            error.message,
+            "danger"
+        );
     }
+
 });
 
 
-// Display students in table
+// ==========================================
+// DISPLAY STUDENTS IN TABLE
+// ==========================================
+
 function renderStudents(list) {
 
     const table = $("studentTable");
 
     if (!list.length) {
+
         table.innerHTML = `
+
             <tr>
+
                 <td colspan="8" class="text-center">
+
                     No student records found.
+
                 </td>
+
             </tr>
+
         `;
+
         return;
     }
 
+
     table.innerHTML = list.map(student => `
+
         <tr>
+
             <td>${student.studentId}</td>
+
             <td>${escapeHTML(student.studentName)}</td>
+
             <td>${escapeHTML(student.roomNumber)}</td>
+
             <td>${escapeHTML(student.admissionDate)}</td>
+
             <td>${Number(student.totalFees).toFixed(2)}</td>
+
             <td>${Number(student.feesPaid).toFixed(2)}</td>
+
             <td>${Number(student.pendingFees).toFixed(2)}</td>
 
             <td>
+
                 <button class="btn btn-sm btn-warning"
                         onclick="editStudent(${student.studentId})">
+
                     Edit
+
                 </button>
 
                 <button class="btn btn-sm btn-danger"
                         onclick="deleteStudent(${student.studentId})">
+
                     Delete
+
                 </button>
+
             </td>
+
         </tr>
+
     `).join("");
 }
 
 
-// Edit student
+// ==========================================
+// EDIT STUDENT
+// ==========================================
+
 async function editStudent(id) {
 
     try {
-        const student = await apiRequest(`${API}/${id}`);
+
+        const student = await apiRequest(
+            `${API}/${id}`
+        );
+
         fillForm(student);
+
     } catch (error) {
-        showMessage(error.message, "danger");
+
+        showMessage(
+            error.message,
+            "danger"
+        );
     }
 }
 
 
-// Delete student
+// ==========================================
+// DELETE STUDENT
+// ==========================================
+
 async function deleteStudent(id) {
 
     if (!confirm("Are you sure you want to delete this student?")) {
+
         return;
     }
 
     try {
+
         await apiRequest(`${API}/${id}`, {
+
             method: "DELETE"
+
         });
 
-        showMessage("Student deleted successfully.");
+        showMessage(
+            "Student deleted successfully."
+        );
+
         await loadStudents();
 
     } catch (error) {
-        showMessage(error.message, "danger");
+
+        showMessage(
+            error.message,
+            "danger"
+        );
     }
 }
 
 
-// Dashboard
+// ==========================================
+// DASHBOARD
+// ==========================================
+
 function updateDashboard() {
 
     $("totalStudents").textContent = students.length;
 
+
     const paid = students.reduce(
-        (sum, student) => sum + Number(student.feesPaid), 0
+
+        (sum, student) =>
+            sum + Number(student.feesPaid),
+
+        0
+
     );
+
 
     const pending = students.reduce(
-        (sum, student) => sum + Number(student.pendingFees), 0
+
+        (sum, student) =>
+            sum + Number(student.pendingFees),
+
+        0
+
     );
 
+
     $("totalPaid").textContent = paid.toFixed(2);
+
     $("totalPending").textContent = pending.toFixed(2);
 }
 
 
-// Search
-$("searchInput").addEventListener("input", function () {
+// ==========================================
+// SEARCH STUDENTS
+// ==========================================
+
+$("searchInput").addEventListener("input", function() {
 
     const value = this.value.toLowerCase();
 
     const filtered = students.filter(student =>
+
         String(student.studentId).includes(value) ||
+
         student.studentName.toLowerCase().includes(value) ||
+
         student.roomNumber.toLowerCase().includes(value)
+
     );
 
     renderStudents(filtered);
 });
 
 
-// Create report table
+// ==========================================
+// CREATE REPORT TABLE
+// ==========================================
+
 function createReportTable(list) {
 
     if (!list.length) {
+
         return "<p>No records found.</p>";
     }
 
+
     return `
+
         <div class="table-responsive report-table">
+
             <table class="table table-bordered table-striped">
+
                 <thead class="table-primary">
+
                     <tr>
+
                         <th>Student ID</th>
+
                         <th>Student Name</th>
+
                         <th>Room</th>
+
                         <th>Total Fees</th>
+
                         <th>Fees Paid</th>
+
                         <th>Pending Fees</th>
+
                     </tr>
+
                 </thead>
 
+
                 <tbody>
+
                     ${list.map(s => `
+
                         <tr>
+
                             <td>${s.studentId}</td>
+
                             <td>${escapeHTML(s.studentName)}</td>
+
                             <td>${escapeHTML(s.roomNumber)}</td>
+
                             <td>${Number(s.totalFees).toFixed(2)}</td>
+
                             <td>${Number(s.feesPaid).toFixed(2)}</td>
+
                             <td>${Number(s.pendingFees).toFixed(2)}</td>
+
                         </tr>
+
                     `).join("")}
+
                 </tbody>
+
             </table>
+
         </div>
+
     `;
 }
 
 
-// All students report
-$("allStudents").addEventListener("click", async function () {
+// ==========================================
+// ALL STUDENTS REPORT
+// ==========================================
+
+$("allStudents").addEventListener("click", async function() {
 
     try {
+
         const data = await apiRequest(API);
-        $("allStudentsReport").innerHTML = createReportTable(data);
+
+        $("allStudentsReport").innerHTML =
+            createReportTable(data);
+
     } catch (error) {
-        showMessage(error.message, "danger");
+
+        showMessage(
+            error.message,
+            "danger"
+        );
     }
 });
 
 
-// Pending fees report
-$("pendingStudents").addEventListener("click", async function () {
+// ==========================================
+// PENDING FEES REPORT
+// ==========================================
+
+$("pendingStudents").addEventListener("click", async function() {
 
     try {
+
         const data = await apiRequest(
             `${API}/reports/pending-fees`
         );
 
-        $("pendingReport").innerHTML = createReportTable(data);
+        $("pendingReport").innerHTML =
+            createReportTable(data);
 
     } catch (error) {
-        showMessage(error.message, "danger");
+
+        showMessage(
+            error.message,
+            "danger"
+        );
     }
 });
 
 
-// Room report
-$("roomReport").addEventListener("click", async function () {
+// ==========================================
+// ROOM NUMBER REPORT
+// ==========================================
+
+$("roomReport").addEventListener("click", async function() {
 
     const room = $("reportRoom").value;
 
     if (!room) {
-        showMessage("Please select a room.", "warning");
+
+        showMessage(
+            "Please select a room.",
+            "warning"
+        );
+
         return;
     }
 
     try {
+
+        const params = new URLSearchParams({
+
+            roomNo: room
+
+        });
+
         const data = await apiRequest(
-            `${API}/reports/room?roomNo=${encodeURIComponent(room)}`
+
+            `${API}/reports/room?${params.toString()}`
+
         );
 
-        $("roomReportResult").innerHTML = createReportTable(data);
+        $("roomReportResult").innerHTML =
+            createReportTable(data);
 
     } catch (error) {
-        showMessage(error.message, "danger");
+
+        showMessage(
+            error.message,
+            "danger"
+        );
     }
 });
 
 
-// Admission date range report
-$("admissionReport").addEventListener("click", async function () {
+// ==========================================
+// ADMISSION DATE RANGE REPORT
+// ==========================================
+
+$("admissionReport").addEventListener("click", async function() {
 
     const start = $("startDate").value;
+
     const end = $("endDate").value;
 
+
     if (!start || !end) {
-        showMessage("Please select both admission dates.", "warning");
+
+        showMessage(
+            "Please select both admission dates.",
+            "warning"
+        );
+
         return;
     }
+
 
     if (start > end) {
-        showMessage("Start date must be before or equal to end date.", "danger");
+
+        showMessage(
+            "Start date must be before or equal to end date.",
+            "danger"
+        );
+
         return;
     }
 
+
     try {
+
+        const params = new URLSearchParams({
+
+            start: start,
+
+            end: end
+
+        });
+
         const data = await apiRequest(
-            `${API}/reports/admissions?start=${start}&end=${end}`
+
+            `${API}/reports/admissions?${params.toString()}`
+
         );
+
 
         $("admissionReportResult").innerHTML =
             createReportTable(data);
 
     } catch (error) {
-        showMessage(error.message, "danger");
+
+        showMessage(
+            error.message,
+            "danger"
+        );
     }
 });
 
 
-// Load records when website opens
-document.addEventListener("DOMContentLoaded", loadStudents);
+// ==========================================
+// LOAD RECORDS WHEN WEBSITE OPENS
+// ==========================================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadStudents
+);

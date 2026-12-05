@@ -1,0 +1,47 @@
+MINI PROJECT VIVA - SIMPLE ENGLISH
+1. What is your project?
+My project is Hostel Management System. It manages hostel student records, room details and fee information.
+2. Which technologies are used?
+Java 21, Spring Boot, Spring Data JPA, MySQL, HTML, CSS and JavaScript.
+3. What is Spring Boot?
+Spring Boot is a Java framework used to develop stand-alone applications and REST APIs.
+4. What is REST API?
+REST API allows the frontend and backend to communicate using HTTP methods such as GET, POST, PUT and DELETE.
+5. Explain the layers.
+Controller receives HTTP requests. Service contains business logic. Repository communicates with the database. Entity represents the database table. DTO transfers data between the client and application.
+6. What is an Entity?
+An entity is a Java class mapped to a database table. HostelStudent maps to HostelStudents.
+7. What is DTO?
+DTO means Data Transfer Object. HostelStudentDTO carries student details between the frontend and backend.
+8. What is JpaRepository?
+It provides ready-made database methods such as save, findAll, findById and delete.
+9. What is CRUD?
+CRUD means Create, Read, Update and Delete.
+10. Explain the fee calculation.
+PendingFees = TotalFees - FeesPaid. The service layer calculates it when a student is added or updated.
+11. Why is TotalFees included?
+TotalFees is required to calculate PendingFees correctly. It is an additional field alongside the fields in the project specification.
+12. What validations are used?
+Student name and room number cannot be blank. Room number follows a defined format. Fees cannot be negative, and fees paid cannot exceed total fees. Admission date cannot be in the future.
+13. What is a repository?
+The repository performs database operations using Spring Data JPA.
+14. What is @RestController?
+It marks a class as a REST controller that handles HTTP requests and returns JSON responses.
+15. What is @Service?
+It marks the class that contains business logic.
+16. What is @Entity?
+It marks a Java class as a database entity.
+17. What is @Id?
+It identifies the primary key.
+18. What is @GeneratedValue?
+It automatically generates the primary key value.
+19. What is the pending fee report?
+It displays students whose PendingFees value is greater than zero.
+20. What is the room report?
+It displays all students assigned to the given room number.
+21. What is the admission report?
+It displays students admitted between the selected start and end dates.
+22. What is Swagger?
+Swagger UI displays and allows testing of REST API endpoints in a browser.
+23. What is MySQL?
+MySQL is a relational database used to store hostel student details.
