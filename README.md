@@ -44,6 +44,9 @@ The application is deployed on Railway and can be accessed through the live appl
 ### 7. Admission Date Range Report
 <img width="1834" height="597" alt="admission date range report" src="https://github.com/user-attachments/assets/2c599ec5-a8b2-404a-85eb-03d8bbba29ae" />
 ............................................................................................................................................................................
+
+
+
 ## REST API Endpoints
 
 **Base URL:** `/api/v1/hostel-students`
@@ -58,6 +61,10 @@ The application is deployed on Railway and can be accessed through the live appl
 | 6 | GET | `/api/v1/hostel-students/reports/pending-fees` | Retrieve students with pending fees |
 | 7 | GET | `/api/v1/hostel-students/reports/room?roomNo={roomNo}` | Retrieve students by room number |
 | 8 | GET | `/api/v1/hostel-students/reports/admissions?start={start}&end={end}` | Retrieve students within an admission date range |
+
+
+
+
 ...........................................................................................................................................................................
 
 ## 📌 1. Project Overview
