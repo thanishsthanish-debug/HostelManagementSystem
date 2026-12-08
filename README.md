@@ -22,22 +22,28 @@ The application is deployed on Railway and can be accessed through the live appl
 
 
 ### 2. Student Registration
-![Add Student Details](<add student details.png>)
+<img width="1850" height="889" alt="add student details" src="https://github.com/user-attachments/assets/d80b20be-514a-471c-8252-afa55f2c74f7" />
+
 
 ### 3. Update Student Record
 ![Update Record](<update record.png>)
 
 ### 4. All Students Report
-![All Student Report](<all student report.png>)
+<img width="1842" height="645" alt="all student report" src="https://github.com/user-attachments/assets/eda49dbb-2583-4398-bcfd-0c0eb7e7d09e" />
+
 
 ### 5. Pending Fees Report
-![Pending Fees Report](<pending fees report.png>)
+<img width="1851" height="507" alt="pending fees report" src="https://github.com/user-attachments/assets/1518d60c-eb54-47c6-99a5-057bac399e34" />
+
 
 ### 6. Room Number Report
-![Report by Room Number](<report by room number.png>)
+<img width="1847" height="414" alt="report by room number" src="https://github.com/user-attachments/assets/b7c800ff-a228-4023-9c95-dc4b6b725b1e" />
+
 
 ### 7. Admission Date Range Report
-![Admission Date Range Report](<admission date range report.png>)
+<img width="1834" height="597" alt="admission date range report" src="https://github.com/user-attachments/assets/2c599ec5-a8b2-404a-85eb-03d8bbba29ae" />
+...............................................................................................
+
 ## 📌 1. Project Overview
 
 The Hostel Management System is a web-based application designed to make hostel administration easier and more efficient.
