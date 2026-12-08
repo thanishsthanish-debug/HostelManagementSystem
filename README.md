@@ -18,7 +18,8 @@ The application is deployed on Railway and can be accessed through the live appl
 ## 📸 Project Screenshots
 
 ### 1. Dashboard
-![Dashboard](dashboard.png)
+<img width="1852" height="938" alt="dashboard" src="https://github.com/user-attachments/assets/82abcdbe-0391-4633-b57c-af2f95d1297e" />
+
 
 ### 2. Student Registration
 ![Add Student Details](<add student details.png>)
