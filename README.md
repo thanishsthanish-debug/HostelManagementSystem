@@ -26,7 +26,8 @@ The application is deployed on Railway and can be accessed through the live appl
 
 
 ### 3. Update Student Record
-![Update Record](<update record.png>)
+<img width="1837" height="758" alt="update record" src="https://github.com/user-attachments/assets/f1bdbe53-4a13-42ef-bf09-de7b9706f238" />
+
 
 ### 4. All Students Report
 <img width="1842" height="645" alt="all student report" src="https://github.com/user-attachments/assets/eda49dbb-2583-4398-bcfd-0c0eb7e7d09e" />
