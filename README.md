@@ -43,7 +43,22 @@ The application is deployed on Railway and can be accessed through the live appl
 
 ### 7. Admission Date Range Report
 <img width="1834" height="597" alt="admission date range report" src="https://github.com/user-attachments/assets/2c599ec5-a8b2-404a-85eb-03d8bbba29ae" />
-...............................................................................................
+............................................................................................................................................................................
+## REST API Endpoints
+
+**Base URL:** `/api/v1/hostel-students`
+
+| Sl. No. | HTTP Method | API Endpoint | Description |
+|:---:|:---:|---|---|
+| 1 | POST | `/api/v1/hostel-students` | Add a new student |
+| 2 | GET | `/api/v1/hostel-students` | Retrieve all students |
+| 3 | GET | `/api/v1/hostel-students/{id}` | Retrieve student by ID |
+| 4 | PUT | `/api/v1/hostel-students/{id}` | Update student details |
+| 5 | DELETE | `/api/v1/hostel-students/{id}` | Delete student by ID |
+| 6 | GET | `/api/v1/hostel-students/reports/pending-fees` | Retrieve students with pending fees |
+| 7 | GET | `/api/v1/hostel-students/reports/room?roomNo={roomNo}` | Retrieve students by room number |
+| 8 | GET | `/api/v1/hostel-students/reports/admissions?start={start}&end={end}` | Retrieve students within an admission date range |
+...........................................................................................................................................................................
 
 ## 📌 1. Project Overview
 
