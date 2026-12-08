@@ -15,7 +15,28 @@ https://github.com/thanishsthanish-debug/HostelManagementSystem
 The application is deployed on Railway and can be accessed through the live application link.
 
 ---
+## 📸 Project Screenshots
 
+### 1. Dashboard
+![Dashboard](dashboard.png)
+
+### 2. Student Registration
+![Add Student Details](<add student details.png>)
+
+### 3. Update Student Record
+![Update Record](<update record.png>)
+
+### 4. All Students Report
+![All Student Report](<all student report.png>)
+
+### 5. Pending Fees Report
+![Pending Fees Report](<pending fees report.png>)
+
+### 6. Room Number Report
+![Report by Room Number](<report by room number.png>)
+
+### 7. Admission Date Range Report
+![Admission Date Range Report](<admission date range report.png>)
 ## 📌 1. Project Overview
 
 The Hostel Management System is a web-based application designed to make hostel administration easier and more efficient.
